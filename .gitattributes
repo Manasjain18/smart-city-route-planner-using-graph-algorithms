@@ -1,0 +1,2 @@
+# LF everywhere, so that a clone on Windows builds in the Linux containers.
+* text=auto eol=lf

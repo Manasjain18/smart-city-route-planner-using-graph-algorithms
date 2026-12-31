@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [test, debug, asan, tsan, clang, fuzz]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test (${{ matrix.build }})
+        shell: pwsh
+        run: ./tools/dev.ps1 ${{ matrix.build }}
+
+  memory-gate:
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the image under hosting limits
+        run: python3 tools/memory_gate.py

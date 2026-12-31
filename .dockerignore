@@ -1,0 +1,8 @@
+build/
+.git/
+*.rrg
+*.rrg.tmp
+*.osm
+*.osm.pbf
+data/
+**/__pycache__/

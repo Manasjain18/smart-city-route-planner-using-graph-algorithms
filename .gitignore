@@ -1,0 +1,29 @@
+# Build output
+build/
+out/
+CMakeUserPresets.json
+
+# Map data and generated graphs: large, and OpenStreetMap data under the ODbL.
+# Users download the extract and build the graph themselves (see README).
+data/
+*.osm.pbf
+*.rrg
+*.rrg.tmp
+*.unchecked
+
+# Logs, caches and temporary files
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.cache/
+
+# Local settings and secrets
+.env
+.env.*
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
